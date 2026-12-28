@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname GOIANIA
+interface fastEthernet0/0
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+exit
+interface fastEthernet0/1
+ ip address 10.0.1.2 255.255.255.252
+ no shutdown
+exit
+interface fastEthernet1/0
+ ip address 10.0.2.1 255.255.255.252
+ no shutdown
+exit
+router rip
+ version 2
+ network 192.168.20.0
+ network 10.0.1.0
+ network 10.0.2.0
+ no auto-summary
+end
+write memory
